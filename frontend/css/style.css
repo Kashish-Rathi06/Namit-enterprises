@@ -1,0 +1,577 @@
+
+/* ========================================
+   1. GLOBAL SETTINGS
+======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #38231f;
+    background: #fffaf0;
+    line-height: 1.6;
+}
+:root {
+    --maroon: #681d2b;
+    --dark-maroon: #3c101c;
+    --gold: #c69b48;
+    --cream: #fffaf0;
+    --light-cream: #f7efe2;
+    --text: #705b53;
+}
+/* ========================================
+   2. NAVIGATION BAR
+======================================== */
+.navbar {
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px #00000012;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--maroon);
+}
+.logo-symbol {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+.logo strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+}
+.logo small {
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: #422c29;
+    font-size: 13px;
+    transition: 0.3s;
+}
+.nav-links a:hover {
+    color: var(--gold);
+}
+.nav-button,
+.primary-btn {
+    background: var(--maroon);
+    color: white;
+    padding: 13px 23px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-block;
+    transition: 0.3s;
+}
+.nav-button:hover,
+.primary-btn:hover {
+    background: var(--gold);
+    color: #2b1711;
+}
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+/* ========================================
+   3. HERO SECTION
+======================================== */
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    color: white;
+    background:
+        linear-gradient(
+            90deg,
+            #310d19ed,
+            #5c1b2bc9,
+            #310d1940
+        ),
+        url('../images/namit-visiting-card.webp.jpeg') center/contain no-repeat;
+    background-color: var(--dark-maroon);
+}
+.hero-content {
+    max-width: 650px;
+}
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+.hero-content > p:not(.eyebrow) {
+    line-height: 1.9;
+    max-width: 550px;
+    color: #f2e6df;
+}
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+.secondary-btn {
+    border: 1px solid var(--gold);
+    color: white;
+    padding: 13px 23px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+.secondary-btn:hover {
+    background: var(--gold);
+    color: var(--dark-maroon);
+}
+/* ========================================
+   4. BRAND HIGHLIGHTS
+======================================== */
+.highlights {
+    background: var(--maroon);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 27px 7%;
+    text-align: center;
+    color: white;
+    gap: 20px;
+}
+.highlights strong,
+.highlights span {
+    display: block;
+}
+.highlights strong {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 15px;
+}
+.highlights span {
+    font-size: 11px;
+    margin-top: 6px;
+}
+/* ========================================
+   5. COMMON SECTION STYLING
+======================================== */
+.section-padding {
+    padding: 90px 8%;
+}
+.about h2,
+.section-heading h2,
+.brand-section h2,
+.wholesale h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--maroon);
+    font-size: clamp(27px, 3vw, 39px);
+    margin-bottom: 22px;
+}
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.section-heading > p:last-child {
+    color: #806d62;
+    font-size: 14px;
+}
+/* ========================================
+   6. ABOUT SECTION
+======================================== */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+.about-image {
+    min-height: 380px;
+    background: linear-gradient(
+        145deg,
+        #f4e4c8,
+        #e5c68c
+    );
+    display: grid;
+    place-items: center;
+    border: 9px solid white;
+    outline: 1px solid #d8bb83;
+}
+.image-placeholder {
+    font-family: 'Cinzel', serif;
+    font-size: 40px;
+    color: var(--maroon);
+}
+.about-content p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text);
+    margin-bottom: 17px;
+}
+.text-link {
+    color: var(--maroon);
+    font-weight: 600;
+    text-decoration: none;
+}
+/* ========================================
+   7. PRODUCTS SECTION
+======================================== */
+.products {
+    background: var(--light-cream);
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.product-card {
+    background: white;
+    box-shadow: 0 5px 20px #4d251010;
+    transition: 0.3s;
+    overflow: hidden;
+    border-radius: 6px;
+    min-width: 0;
+}
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #4d251022;
+}
+/* PRODUCT PHOTOGRAPHS */
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    padding: 15px;
+    background: #f8f0e4;
+    display: block;
+}
+/* PRODUCT DETAILS */
+.product-info {
+    padding: 23px;
+}
+.product-info h3 {
+    color: var(--maroon);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+.product-info p {
+    color: #806d62;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+.product-info strong {
+    color: var(--maroon);
+}
+.product-info a {
+    color: var(--maroon);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+.product-info a:hover {
+    color: var(--gold);
+}
+/* ========================================
+   8. BRAND SECTION
+======================================== */
+.brand-section {
+    text-align: center;
+    background: var(--dark-maroon);
+    color: white;
+}
+.brand-section h2 {
+    color: white;
+}
+.brand-section > p:last-child {
+    max-width: 720px;
+    margin: auto;
+    line-height: 2;
+    color: #eadbd3;
+}
+/* ========================================
+   9. WHOLESALE SECTION
+======================================== */
+.wholesale {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    background: #f3e6d2;
+}
+.wholesale p:not(.eyebrow) {
+    max-width: 600px;
+    color: var(--text);
+    line-height: 1.9;
+}
+/* ========================================
+   10. CONTACT SECTION
+======================================== */
+.contact-box {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+    background: white;
+    box-shadow: 0 5px 25px #00000010;
+    line-height: 2.2;
+    border-radius: 6px;
+}
+.contact-box h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--maroon);
+}
+.contact-box p {
+    color: #806d62;
+    font-size: 14px;
+}
+/* ========================================
+   11. FOOTER
+======================================== */
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    background: #260b13;
+    color: white;
+}
+footer h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+footer p {
+    font-size: 12px;
+    color: #e5d5cd;
+}
+.copyright {
+    margin-top: 20px;
+    color: #bda9a0;
+}
+/* ========================================
+   12. TABLET RESPONSIVENESS
+======================================== */
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 12px;
+    }
+    .nav-links a {
+        font-size: 11px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .about {
+        gap: 35px;
+    }
+}
+/* ========================================
+   13. MOBILE RESPONSIVENESS
+======================================== */
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .nav-button {
+        display: none;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        padding: 20px 0;
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .nav-links a {
+        font-size: 14px;
+    }
+    .hero {
+        min-height: 500px;
+        padding: 60px 7%;
+    }
+    .hero h1 {
+        font-size: 36px;
+    }
+    .highlights {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .about {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    .about-image {
+        min-height: 280px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    .product-card img {
+        height: 260px;
+    }
+    .wholesale {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .section-padding {
+        padding: 65px 7%;
+    }
+}
+/* ========================================
+   14. SMALL MOBILE SCREENS
+======================================== */
+@media (max-width: 400px) {
+    .logo strong {
+        font-size: 14px;
+    }
+    .logo-symbol {
+        font-size: 30px;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .highlights {
+        padding: 25px 5%;
+    }
+}
+/* VISION, MISSION AND VALUES */
+.purpose-section {
+    padding: 85px 8%;
+    background: #fffaf0;
+}
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+.section-subtitle {
+    color: #b18a45;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+.section-heading h2 {
+    color: #681d2b;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin: 12px 0;
+}
+.section-heading p {
+    color: #76645c;
+    font-size: 15px;
+}
+.purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+.purpose-card {
+    background: #ffffff;
+    padding: 35px 28px;
+    border: 1px solid #eadcc5;
+    border-top: 4px solid #b18a45;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+.purpose-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px #4d251015;
+}
+.purpose-icon {
+    color: #b18a45;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+.purpose-card h3 {
+    color: #681d2b;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+.purpose-card p,
+.purpose-card li {
+    color: #665750;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.purpose-card ul {
+    padding-left: 20px;
+}
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .purpose-grid {
+        grid-template-columns: 1fr;
+    }
+    .purpose-section {
+        padding: 60px 6%;
+    }
+    .section-heading h2 {
+        font-size: 29px;
+    }
+}
+/* VISITING CARD IN ABOUT SECTION */
+.about-image {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.visiting-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.contact-box a {
+    color: var(--maroon);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+.contact-box a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
